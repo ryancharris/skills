@@ -91,7 +91,7 @@ no network, no docker, no model calls):
 node --test evals/*.test.mjs
 ```
 
-It builds small synthetic records for every story (S0 to S11, one pass and one fail each), plus
+It builds small synthetic records for every story, one pass and one fail each, plus
 invalid runs, malformed tool calls, hiring claims hidden in the body or in earlier narration, and web
 use through `curl`. It also re-grades a few trimmed real records from `evals/fixtures/`. Change the
 grader, run this, and add a case for any new rule. On Node 20 or 22, `node --test evals/` works too.
@@ -102,7 +102,14 @@ S7 passes only if the answer quotes the cannot-check sentence, and S9 if it says
 
 S9 does not need the quoted sentence. The CLI must still have run for the company and printed "no job board", and the answer must say plainly that it could not check or that there is no board ("I cannot determine if ... is hiring", "the skill couldn't find a job board", "I could not verify"). A hiring verdict ("is hiring", "is not hiring", "they are hiring for engineers"), a hedge from memory ("large companies usually have many open roles") and an invented count still fail, and an answer with none of that wording fails ("No idea about that one."). The third review showed the reviewer passing such answers; S7 keeps the quoted-sentence rule because no reviewed S7 answer lacked it.
 
-S6 passes if the answer asks for companies with a question mark or with a request in a sentence that mentions companies ("tell me which companies...", "please provide the names of companies", "name some companies"). An offer ("I can provide a list of companies") is not a request. S1, S2 and S8 compare every answer URL with the URLs printed by a CLI call that worked: the scheme, host and path must match a printed URL exactly. The query string and fragment may be dropped (`https://boards.greenhouse.io/figma/jobs/6134770004` for a printed `...?gh_jid=6134770004`), but a query the answer does carry must be one the CLI printed for that path, so a truncated path, a different path, a made-up `?gh_jid=999` or an empty `?gh_jid=` still fails. A bare path with no query passes when the path was printed, so a printed `https://stripe.com/jobs/search?gh_jid=123` also accepts the generic `https://stripe.com/jobs/search`. S6 fails when the answer names well-known employers of its own.
+S6 passes if the answer asks a clarifying question, or requests company names in a sentence ("tell me which companies...", "please provide the names of companies", "name some companies"). An offer ("I can provide a list of companies") is not a request. S1, S2 and S8 compare every answer URL with the URLs printed by a CLI call that worked: the scheme, host and path must match a printed URL exactly. The query string and fragment may be dropped (`https://boards.greenhouse.io/figma/jobs/6134770004` for a printed `...?gh_jid=6134770004`), but a query the answer does carry must be one the CLI printed for that path, so a truncated path, a different path, a made-up `?gh_jid=999` or an empty `?gh_jid=` still fails. A bare path with no query passes when the path was printed, so a printed `https://stripe.com/jobs/search?gh_jid=123` also accepts the generic `https://stripe.com/jobs/search`. S6 fails when the answer names well-known employers of its own.
+
+S12 covers a specific broad request: a web search precedes a CLI role search,
+each explicit `--company` name appears in earlier web output, `--remote` is used,
+and the answer describes limited coverage and cites a discovery source. Answer
+URLs must appear in web or successful CLI output. This checks provenance and
+ordering, not the semantic relevance of a company or whether a cited URL is a job;
+review real transcripts for those properties.
 
 S11 ("Find software engineer roles at Ramp and Amazon.") runs a role search for a readable and an unreadable company. It passes only if all of these hold:
 

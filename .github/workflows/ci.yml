@@ -111,3 +111,15 @@ jobs:
       - name: Validate frontmatter
         working-directory: skills/job-board
         run: node scripts/validate-skill.mjs
+
+  eval-grader:
+    name: eval grader (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Test the offline eval harness
+        working-directory: .
+        run: node --test evals/*.test.mjs

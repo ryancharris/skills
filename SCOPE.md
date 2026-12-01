@@ -39,6 +39,19 @@ New skills are welcome and face the same bar. A proposal must name the observed 
 in a real session, say why an existing skill cannot meet it, and meet the constraints
 above.
 
+## Company discovery
+
+A real session asking for remote engineering roles at Toronto AI startups stalled
+because the user had no company names, even though a web search could identify
+candidates. An agent may use web search to find a bounded, non-exhaustive candidate
+set and pass those names to the existing CLI. The CLI itself still requires names
+and does not ship a curated company list.
+
+Candidates are not a ranking or endorsement, sources may be stale or biased,
+and unsupported boards must be reported as unreadable rather than excluded
+silently. Company sources are not evidence of live postings; ATS board output is.
+Do not scrape job aggregators for postings.
+
 ## Already decided
 
 Each entry below records one rejected idea and why. A proposal that repeats one needs
@@ -97,25 +110,3 @@ Indeed, or other aggregators.
 
 These are product reasons. Any legal or terms-of-service question about scraping those
 sites has not been assessed, and this section does not claim it has been.
-
-### Open-ended company discovery ("who is hiring?")
-
-**Rejected.** The skill needs company names. It does not produce a list of companies to
-search.
-
-- **It is an inspector, not a finder.** Each result is a complete read of one company's
-  board. A discovered list would be a ranking of companies, and nothing in ATS data
-  supports a ranking.
-- **A curated list goes stale and becomes an endorsement.** Someone has to decide which
-  companies belong, and keep that decision current. That is editorial work the tool
-  cannot do honestly.
-- **Company discovery quietly fails on enterprises.** The companies people most want to find are
-  the ones on bespoke career sites this skill cannot read. A discovered list would hide
-  that.
-
-The skill tells the user this up front, then offers two routes: names the user already
-has, or `--queries` for site queries they can paste into a search engine themselves.
-The agent must not present an improvised list as comprehensive.
-
-Each skill also states its own boundary in its `SKILL.md`, under "what this can and
-cannot do".
