@@ -5,14 +5,15 @@ this file). Keep it to rules an agent could otherwise break.
 
 ## What this repo is
 
-A collection of Agent Skills. Today it holds one skill, `skills/job-board/`, which finds
-open roles at named companies by reading their ATS boards. Ideas already rejected
+A collection of Agent Skills. `skills/job-board/` finds open roles on company ATS boards.
+`skills/where-were-we/` recaps an existing session. Ideas already rejected
 are listed under "Already decided" in `SCOPE.md`. Read those before proposing a change.
 
 ## Constraints (do not break)
 
-- **Zero runtime dependencies.** `skills/job-board/` ships compiled JavaScript in `dist/`
-  and runs with no `npm install`. Dev dependencies are fine. Node 20+.
+Every skill ships with zero runtime dependencies. The following rules apply to
+`job-board`, which runs on Node 20+ from its shipped `dist/` without `npm install`.
+
 - **`dist/` is committed and must match `src/`.** Edit `src/`, run `npm run build`
   in `skills/job-board/`, and commit both. CI fails on drift.
 - **Paths in docs.** Write the CLI as `<skill-dir>/dist/main.js`, never a bare
@@ -28,11 +29,12 @@ are listed under "Already decided" in `SCOPE.md`. Read those before proposing a 
 
 ## Tests
 
-- `npm test` runs offline. A guard in `tests-ts/setup.ts` blocks `fetch`, and the
-  end-to-end suite serves a synthetic board. Nothing may reach the network.
+- The `job-board` `npm test` suite runs offline. A guard in `tests-ts/setup.ts`
+  blocks `fetch`, and the end-to-end suite serves a synthetic board. Nothing may
+  reach the network.
 - Live tests live in `tests-ts/live/` and run only with `npm run test:live`. Never
   add a live call to CI.
-- `evals/` runs the skill through real agents in Docker. It is manual, costs money and
+- `evals/` runs `job-board` through real agents in Docker. It is manual, costs money and
   calls live boards. Never add it to CI. See `evals/README.md`.
 - Do not write test counts into docs. They go stale.
 - For new behaviour, break it on purpose and confirm the suite fails.
@@ -45,14 +47,14 @@ are listed under "Already decided" in `SCOPE.md`. Read those before proposing a 
   so the merge commit does not carry a personal email.
 - Do not commit scratch files, session notes, logs, generated outputs, or API keys.
 - User-visible changes get an entry under "Unreleased" in
-  `skills/job-board/CHANGELOG.md`.
+  the affected skill's `CHANGELOG.md`.
 - Before calling a fix done, run the documented command exactly as written. A
   passing unit test is not the same thing.
 
 ## Docs
 
-- `skills/job-board/SKILL.md` is read by the agent. Keep it true to the code. JSON examples
-  must list the keys `toJson` actually emits.
+- Keep each `SKILL.md` accurate. In `job-board`, JSON examples must list the keys
+  `toJson` actually emits.
 - Each skill's install commands and settings live in that skill's README. The root README
   is about the repo: it lists the skills and gives the generic install routes, and must agree
   with them. Keep skill-specific content out of it.

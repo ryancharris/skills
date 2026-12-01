@@ -1,5 +1,5 @@
 name: Bug report
-description: Something the skill did that was wrong, in a real session
+description: Report a problem with a skill, installation, or the repository
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -15,17 +15,22 @@ body:
     id: what-happened
     attributes:
       label: What happened, and what did you expect?
-      description: Say what the skill did, what you expected, and why.
+      description: Describe the problem and what you expected.
     validations:
       required: true
   - type: input
+    id: skill-name
+    attributes:
+      label: Affected skill (if applicable)
+    validations:
+      required: false
+  - type: input
     id: skill-version
     attributes:
-      label: Skill version
-      description: Run `node <skill-dir>/dist/main.js --version` and paste the result.
-      placeholder: "1.2.3"
+      label: Version or commit (if known)
+      description: See the bug report checklist in CONTRIBUTING.md for help finding a skill version.
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: install-method
     attributes:
@@ -33,43 +38,35 @@ body:
       options:
         - Claude Code plugin
         - pi package
-        - Copied or symlinked into ~/.agents/skills
+        - Manual copy or symlink
         - Other
     validations:
-      required: true
+      required: false
   - type: input
     id: harness
     attributes:
       label: Agent or harness, and its version
       placeholder: "Claude Code 2.0.0"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: command
     attributes:
-      label: The exact prompt or command
-      description: Use `<skill-dir>` for the skill's path.
-      render: shell
+      label: Steps to reproduce
+      description: Include the exact prompt or command when relevant.
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
-      label: Output
-      description: The relevant part only. Remove any API key or private data first. For JSON, the fields matter.
-      render: shell
+      label: Output or context
+      description: Include any output or context needed to reproduce the problem. Remove credentials and private data first.
     validations:
-      required: true
+      required: false
   - type: input
     id: model
     attributes:
       label: Model used
-    validations:
-      required: false
-  - type: input
-    id: companies
-    attributes:
-      label: Company names involved
     validations:
       required: false
   - type: checkboxes
@@ -77,7 +74,7 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: I removed any API keys (`JOB_BOARD_*` or others) and private data from this report.
+        - label: I removed credentials and private data from this report.
           required: true
-        - label: I read the "Already decided" section of SCOPE.md. For example, the skill cannot find which companies are hiring; it needs company names.
+        - label: I read the scope and relevant documentation.
           required: true

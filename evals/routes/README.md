@@ -1,6 +1,6 @@
-# Install routes: Claude Code plugin and pi package
+# Job-board install routes for Claude Code and pi
 
-`evals/run.sh` tests the skill through opencode with the skill copied into `~/.agents/skills/`.
+`evals/run.sh` tests `job-board` through opencode with the skill copied into `~/.agents/skills/`.
 Users can also get the skill through two other routes. This directory tests those, in two stages.
 
 ## 1. Does the install route work? (no model, no API key, no cost)

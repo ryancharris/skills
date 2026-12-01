@@ -1,5 +1,5 @@
 name: Feature request
-description: A change to an existing skill or a new skill, based on a real session
+description: Request a repository change, a skill improvement, or a new skill
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -17,14 +17,14 @@ body:
     id: problem
     attributes:
       label: The problem you hit in a real session
-      description: What you ran, what the skill did, and what you expected.
+      description: What you were doing, what happened, and what you expected.
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
       label: Proposed behaviour
-      description: What the skill should do instead. Keep it short.
+      description: Describe what should change. Keep it short.
     validations:
       required: true
   - type: checkboxes

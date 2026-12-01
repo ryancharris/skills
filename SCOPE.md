@@ -14,10 +14,10 @@ Every skill in this repo must:
    scripts, references and assets it needs.
 2. **Run with zero runtime dependencies.** Dev tooling is fine. Anything needed at
    runtime ships inside the skill, so the skill can be copied anywhere.
-3. **Work three ways:** copied into a skills directory, symlinked into one, and
-   run from its own directory. The root README shows each.
-4. **Follow the conventions in the root README:** package name after the directory,
-   a description under 200 characters, test file names unique across the repo.
+3. **Load three ways:** from a copy in a skills directory, a symlink in one, or
+   the skill's own directory. A packaged executable must also run standalone.
+4. **Follow the conventions in the root README.** Keep descriptions under 200
+   characters, use unique test file names, and name any package after its skill directory.
 
 ## The bar for a change
 
