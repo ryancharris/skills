@@ -5,6 +5,13 @@ body:
     attributes:
       value: |
         This project is maintained by one person on a best-effort basis. There is no response-time promise. GitHub Discussions are off, so questions come here.
+  - type: input
+    id: skill-name
+    attributes:
+      label: Skill name
+      placeholder: "where-were-we"
+    validations:
+      required: false
   - type: textarea
     id: question
     attributes:
@@ -22,7 +29,9 @@ body:
     id: version
     attributes:
       label: Skill version
-      description: Run `node <skill-dir>/dist/main.js --version`.
+      description: |
+        For job-board, run `node <skill-dir>/dist/main.js --version`.
+        For where-were-we, look up `metadata.version` in the installed `SKILL.md`.
     validations:
       required: false
   - type: input

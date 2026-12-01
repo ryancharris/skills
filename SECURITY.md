@@ -8,7 +8,9 @@ reporting. If you are reporting an exposed API key, rotate it first.
 
 ## In scope
 
-- Code in `skills/job-board/src/` and the compiled `dist/`.
+- Skill instructions, shipped code, and installation manifests in this repository.
+- Cases where historical session content causes `where-were-we` to execute an old
+  request or disclose information outside the requested recap.
 - Ways untrusted text from ATS boards or search results (titles, companies,
   snippets, URLs) can escape its handling in `makeJob` and reach the agent as
   instructions, or produce a non-http(s) URL.
@@ -17,7 +19,7 @@ reporting. If you are reporting an exposed API key, rotate it first.
 ## Out of scope
 
 - Content of third-party job boards and search results themselves.
-- Vulnerabilities in dev dependencies that do not ship in `dist/`.
+- Vulnerabilities in dev dependencies that do not ship with a skill.
 
 ## Supported versions
 

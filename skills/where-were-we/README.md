@@ -21,7 +21,7 @@ pi install git:github.com/ryancharris/skills
 
 This installs the skills declared in the repository's pi package.
 
-### Manual
+### Codex, opencode, and other manual installs
 
 Clone the repository and link the skill into your agent's skills directory.
 
@@ -33,10 +33,13 @@ ln -s "$PWD/skills/where-were-we" ~/.agents/skills/where-were-we
 
 To copy the skill, run `cp -r skills/where-were-we ~/.agents/skills/` in place of
 the symlink command. For a manual Claude Code install, use `~/.claude/skills/`
-in place of `~/.agents/skills/`.
+in place of `~/.agents/skills/`. Run `git pull` in the clone to update a symlinked
+install. For a copied install, update the clone and copy the skill again.
 
 ## Use
 
 Ask “Where were we?” in the conversation you want to recap. For another
 conversation, provide its transcript or summary if your agent cannot access it.
-Ask separately when you want to resume the work.
+You can invoke it directly with `$where-were-we` in Codex,
+`/where-were-we:where-were-we` with the Claude Code plugin, or
+`/skill:where-were-we` in pi. Ask separately when you want to resume the work.

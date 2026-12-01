@@ -17,10 +17,10 @@ bar there. Agents working in this repo should read [AGENTS.md](AGENTS.md).
 - Open an issue and agree on the change before writing code. A pull request with no
   agreed issue may be closed.
 - One change per pull request. Split unrelated fixes.
-- Every pull request passes CI: typecheck, the offline suite, `dist/` rebuilt from
-  `src/`, the standalone run, and `SKILL.md` validity.
-- `dist/` is generated. Edit `src/`, run `npm run build` in the skill's directory,
-  and commit both.
+- Every pull request passes CI, which validates skill frontmatter and runs the
+  `job-board` typecheck, offline tests, standalone run, and build check.
+- To change compiled `job-board` code, edit `src/`, run `npm run build` in
+  `skills/job-board/`, and commit both `src/` and `dist/` changes.
 - Add user-visible changes to the skill's `CHANGELOG.md` under "Unreleased".
 - Update the docs the change affects. `SKILL.md` is read by agents, so it must stay
   true to the code.
@@ -28,10 +28,12 @@ bar there. Agents working in this repo should read [AGENTS.md](AGENTS.md).
 
 ## Bug report checklist
 
-- The skill and version (`node dist/main.js --version`).
-- The harness (pi, Claude Code, opencode, or other) and the model.
-- The exact command run, with `<skill-dir>` standing for the skill's path.
-- The relevant part of the output. For JSON, the fields matter.
+- The installed skill name and version. Use `node <skill-dir>/dist/main.js --version`
+  for `job-board` or `metadata.version` in `where-were-we`'s installed `SKILL.md`.
+- The harness and its version, the install method, and the model.
+- The prompt or command that reproduces the result. Use `<skill-dir>` for the skill's path.
+- The relevant output and any session context needed to reproduce it. Remove
+  private data and credentials before posting.
 - What you expected, and why.
 
 Keep it short. One problem per issue. Put the steps that reproduce the problem before

@@ -19,10 +19,19 @@ body:
     validations:
       required: true
   - type: input
+    id: skill-name
+    attributes:
+      label: Skill name
+      placeholder: "where-were-we"
+    validations:
+      required: true
+  - type: input
     id: skill-version
     attributes:
       label: Skill version
-      description: Run `node <skill-dir>/dist/main.js --version` and paste the result.
+      description: |
+        For job-board, run `node <skill-dir>/dist/main.js --version`.
+        For where-were-we, look up `metadata.version` in the installed `SKILL.md`.
       placeholder: "1.2.3"
     validations:
       required: true
@@ -33,7 +42,7 @@ body:
       options:
         - Claude Code plugin
         - pi package
-        - Copied or symlinked into ~/.agents/skills
+        - Manual copy or symlink
         - Other
     validations:
       required: true
@@ -56,7 +65,7 @@ body:
     id: output
     attributes:
       label: Output
-      description: The relevant part only. Remove any API key or private data first. For JSON, the fields matter.
+      description: Include the relevant output and any session context needed to reproduce it. Remove credentials and private data first.
       render: shell
     validations:
       required: true
@@ -69,7 +78,7 @@ body:
   - type: input
     id: companies
     attributes:
-      label: Company names involved
+      label: Company names involved (job-board)
     validations:
       required: false
   - type: checkboxes
@@ -79,5 +88,5 @@ body:
       options:
         - label: I removed any API keys (`JOB_BOARD_*` or others) and private data from this report.
           required: true
-        - label: I read the "Already decided" section of SCOPE.md. For example, the skill cannot find which companies are hiring; it needs company names.
+        - label: I read the scope and the documentation for the skill I am reporting.
           required: true
