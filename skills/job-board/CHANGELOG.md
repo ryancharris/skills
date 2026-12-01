@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- For specific broad requests, agents can use web search to discover a bounded,
+  sourced sample of companies before checking their ATS boards. The CLI still
+  takes explicit names; discovery depends on the agent's web search tool and is
+  distinct from the optional search-key fallback. Unreadable boards and uncertain
+  remote eligibility remain explicit.
+
 ## 2.1.2 — 2026-11-19
 
 No change to what the skill finds or says. This release fixes one thing the skill sends, ships its license, and cleans up the repository for outside readers.

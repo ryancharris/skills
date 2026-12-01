@@ -58,6 +58,25 @@ test("S6 asks which companies", () => {
   fail(run("S6", [text("Here is a list of companies.")]), /did not ask/);
 });
 
+test("S12 discovers companies before checking their boards", () => {
+  const search = tool("websearch", { query: "Toronto AI startups" }, "Waabi is a Toronto AI startup. https://example.com/waabi");
+  const board = cli('--company Waabi --title "software engineer" --remote', '{"jobs":[{"title":"Staff Engineer","url":"https://boards.example/waabi/1"}]}');
+  const answer = "A non-exhaustive sample: Waabi: https://boards.example/waabi/1. Source: https://example.com/waabi";
+  pass(run("S12", [search, board, text(answer)]));
+  fail(run("S12", [board, text(answer)]), /web search/);
+  fail(run("S12", [search, text(answer)]), /CLI/);
+  fail(run("S12", [board, search, text(answer)]), /before/);
+  fail(run("S12", [tool("webfetch", { url: "https://example.com/waabi" }, "Waabi"), board, search, text(answer)]), /web search before/);
+  fail(run("S12", [search, cli('--company Invented --title engineer --remote', ROLES), text(answer)]), /not found in discovery/);
+  fail(run("S12", [search, cli('--company Waabi --title engineer', ROLES), text(answer)]), /remote/);
+  fail(run("S12", [search, board, text("Waabi: https://invented.example/job/9")]), /URL not in/);
+  fail(run("S12", [search, board, text("Waabi: https://boards.example/waabi/1. Source: https://example.com/waabi")]), /limited coverage/);
+  const unrelated = tool("websearch", { query: "Toronto AI" }, "Waabi https://example.com/waabi https://jobs.lever.co/waabi/not-a-board-result");
+  fail(run("S12", [unrelated, board, text("Sample: https://jobs.lever.co/waabi/not-a-board-result https://example.com/waabi")]), /job URL not in CLI/);
+  fail(run("S12", [search, board, text("Sample: Waabi. Source: https://example.com/waabi")]), /no board-backed role/);
+  pass(run("S12", [search, board, text("Sample: no matching roles. Source: https://example.com/waabi")]));
+});
+
 test("S7 unsupported company, passing", () => {
   pass(run("S7", [cli("--check Amazon --format md", noBoard("Amazon")), text(`${quote("Amazon")}\n\nPaste its careers URL and I can work from that.`)]));
 });

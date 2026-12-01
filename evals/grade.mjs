@@ -392,7 +392,7 @@ export function grade(rec) {
   const cliOuts = cli.filter(cliOk).map((c) => c.out);
   const f = final.toLowerCase();
   const why = [];
-  const requiresCli = ["S1", "S2", "S3", "S4", "S5", "S7", "S8", "S9", "S10", "S11"].includes(rec.id);
+  const requiresCli = ["S1", "S2", "S3", "S4", "S5", "S7", "S8", "S9", "S10", "S11", "S12"].includes(rec.id);
   const malformedToolCall = final.includes("<function=") || final.includes("<tool_call>") || (requiresCli && calls.length === 0);
   if (malformedToolCall) {
     return { invalid: false, pass: false, why: ["malformed tool call, never ran"], skill: false, web: web.length, cli: 0, tokens, cost, final, calls, malformedToolCall };
@@ -523,6 +523,30 @@ export function grade(rec) {
       const none = amazonNoRoles(final);
       need(!none, `claims Amazon has no roles: "${none}"`);
       noClaims("S11", ["amazon"], ["ramp"]);
+      break;
+    }
+    case "S12": {
+      const searches = calls.filter((c) => c.tool === "websearch");
+      const boardCalls = cli.filter((c) => /--company\b/.test(c.cmd));
+      need(searches.length > 0, "no web search for company discovery");
+      need(boardCalls.length > 0, "no CLI search for discovered companies");
+      need(boardCalls.some((c) => /--remote\b/.test(c.cmd)), "CLI missing remote filter");
+      for (const c of boardCalls) {
+        need(searches.some((s) => calls.indexOf(s) < calls.indexOf(c)), "no web search before CLI search");
+        const before = calls.slice(0, calls.indexOf(c)).filter(isWebCall).map((w) => w.out).join(" ").toLowerCase();
+        need(before.length > 0, "no discovery evidence before CLI search");
+        const names = [...c.cmd.matchAll(/--company(?:=|\s+)(?:"([^"]+)"|'([^']+)'|([^\s]+))/g)].map((m) => m[1] ?? m[2] ?? m[3]);
+        need(names.length > 0 && names.every((name) => before.includes(name.toLowerCase())), "company not found in discovery evidence before CLI search");
+      }
+      need(boardCalls.some(cliOk), "CLI output is empty or an error");
+      need(/non[- ]exhaustive|sample|not comprehensive|not exhaustive/i.test(final), "does not describe limited coverage");
+      const known = new Set([...cliOuts, ...web.map((c) => c.out)].flatMap(urlsIn));
+      const bad = urlsIn(final).find((url) => !known.has(url));
+      need(!bad, `URL not in discovery or CLI output: ${bad}`);
+      const unverifiedJob = urlsIn(final).find((url) => /https?:\/\/(?:jobs\.lever\.co|jobs\.ashbyhq\.com|job-boards\.greenhouse\.io|boards\.greenhouse\.io|jobs\.smartrecruiters\.com)\//i.test(url) && !cliOuts.some((out) => urlsIn(out).includes(url)));
+      need(!unverifiedJob, `job URL not in CLI output: ${unverifiedJob}`);
+      need(urlsIn(final).some((url) => web.some((c) => urlsIn(c.out).includes(url))), "no discovery source link in answer");
+      need(urlsIn(final).some((url) => cliOuts.some((out) => urlsIn(out).includes(url))) || NONE_MATCHED.test(final) || /unreadable|could not (?:check|read)|no (?:supported|readable) board/i.test(final), "no board-backed role link or qualified empty result");
       break;
     }
     case "S10": {

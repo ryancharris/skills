@@ -1,6 +1,6 @@
 # Job board
 
-Reads the open postings on named companies' applicant-tracking-system boards, so a person or agent can see what a company is hiring for without a job aggregator. It needs company names; it does not find companies.
+Reads open postings on companies' applicant-tracking-system boards. For a specific broad request, an agent can discover company candidates before passing names to the CLI.
 
 ## Language
 
@@ -15,13 +15,13 @@ One open position listed on a board. Prose and users say "role" for the same thi
 _Avoid_: job, listing, opening
 
 **Unreadable company**:
-A company the user named for which the skill found no board with postings on any supported system, so nothing about its hiring can be said from it. A board with no postings cannot be told apart from a name that has no board, so it counts as unreadable too. An unreadable company never has "zero roles"; its roles were never read.
+A company searched for which the skill found no board with postings on any supported system, so nothing about its hiring can be said from it. A board with no postings cannot be told apart from a name that has no board, so it counts as unreadable too. An unreadable company never has "zero roles"; its roles were never read.
 _Avoid_: unsupported company, company with no roles
 
 ### What the skill does
 
 **Role search**:
-Listing the postings that match a person's titles, places and other filters at the companies they named.
+Listing the postings that match a person's titles, places and other filters at companies supplied to the CLI.
 _Avoid_: job search, job hunt
 
 **Hiring check**:
@@ -39,7 +39,7 @@ The single search a person can run to learn which applicant tracking system an u
 _Avoid_: discovery query
 
 **Company discovery**:
-Finding which companies to look at. The skill does not do this; the user supplies the companies.
+Finding candidate companies from a user's criteria using the agent's web search, before reading their boards. The candidates are a non-exhaustive sample, not verified job postings.
 _Avoid_: seeding, sourcing
 
 ### Searching beyond boards

@@ -9,7 +9,7 @@ A collection of [Agent Skills](https://agentskills.io): self-contained folders o
 
 | Skill | What it does | Needs | Docs |
 |---|---|---|---|
-| `job-board` | Lists the open roles on the public job boards of companies you name (Greenhouse, Lever, Ashby, SmartRecruiters and BambooHR), and checks whether a company is still hiring. It cannot find which companies are hiring: you supply the names. | Node.js 20+ | [skills/job-board/README.md](skills/job-board/README.md) |
+| `job-board` | Lists open roles on public ATS boards and checks whether a company is still hiring. An agent with web search can also discover candidate companies for a specific broad search. | Node.js 20+ | [skills/job-board/README.md](skills/job-board/README.md) |
 
 ## Install a skill
 

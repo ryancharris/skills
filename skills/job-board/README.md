@@ -12,10 +12,11 @@ instead of scraping aggregators.
 - **Structured**: real locations, departments, compensation, post dates.
 - **Complete**: you see *every* open role at a company, not a ranked subset.
 
-It needs **Node.js 20+** and the names of the companies you want to look at: it cannot
-find which companies are hiring. It is free to run and needs no account or key. It makes
-HTTPS requests to the public job-board APIs for the names you give it, and to nothing
-else unless you set the optional search key. It has no telemetry (see
+It needs **Node.js 20+**. The CLI requires company names; for a specific broad request,
+an agent with web search can discover a non-exhaustive candidate set first. The CLI is
+free to run and needs no account or key. It makes HTTPS requests to public job-board
+APIs for the names supplied, and to nothing else unless you set the optional search key.
+The agent's separate web search may contact its own provider. The CLI has no telemetry (see
 [What it sends](#what-it-sends)).
 
 ```bash
@@ -81,6 +82,12 @@ symlinked into `~/.agents/skills/`, pi loads that copy in preference to the pack
 copy. Keep one of the two.
 
 ## Use
+
+For a broad request such as "remote senior engineering roles at Toronto AI startups",
+an agent can search the web for candidate companies, then check their boards. The
+candidate list is not comprehensive; company sources do not establish live openings.
+If the agent has no web search, provide company names instead. Details and source
+limitations are in [`SKILL.md`](SKILL.md).
 
 The examples below assume you are in the skill directory (`cd skills/job-board`). For
 an agent harness, see the path rule in `SKILL.md`.
@@ -370,6 +377,5 @@ per-platform binary (`@typescript/typescript-<platform>`) through npm's optional
 do not install with `--omit=optional`: that leaves no compiler, and `tsc` then fails with
 "Unable to resolve @typescript/typescript-<platform>". The committed `dist/` is the same
 JavaScript the previous compiler (TypeScript 5.9) produced.
-
 
 
