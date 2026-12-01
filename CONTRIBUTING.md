@@ -28,10 +28,11 @@ bar there. Agents working in this repo should read [AGENTS.md](AGENTS.md).
 
 ## Bug report checklist
 
-- The installed skill name and version. Use `node <skill-dir>/dist/main.js --version`
-  for `job-board` or `metadata.version` in `where-were-we`'s installed `SKILL.md`.
-- The harness and its version, the install method, and the model.
-- The prompt or command that reproduces the result. Use `<skill-dir>` for the skill's path.
+- The affected area and version or commit, if known. For installed skills, include
+  the skill name and version. Use `node <skill-dir>/dist/main.js --version` for
+  `job-board` or `metadata.version` in `where-were-we`'s installed `SKILL.md`.
+- The harness and its version, install method, and model when relevant.
+- The steps to reproduce, including the exact prompt or command when relevant.
 - The relevant output and any session context needed to reproduce it. Remove
   private data and credentials before posting.
 - What you expected, and why.

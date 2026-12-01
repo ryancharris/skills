@@ -1,5 +1,5 @@
 name: Question
-description: Ask how to use a skill
+description: Ask about a skill, installation, or the repository
 body:
   - type: markdown
     attributes:
@@ -8,8 +8,7 @@ body:
   - type: input
     id: skill-name
     attributes:
-      label: Skill name
-      placeholder: "where-were-we"
+      label: Skill (if applicable)
     validations:
       required: false
   - type: textarea
@@ -28,10 +27,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Skill version
-      description: |
-        For job-board, run `node <skill-dir>/dist/main.js --version`.
-        For where-were-we, look up `metadata.version` in the installed `SKILL.md`.
+      label: Version or commit (if known)
     validations:
       required: false
   - type: input
