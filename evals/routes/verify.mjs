@@ -58,7 +58,11 @@ function claude() {
 
   const det = sh("claude", ["plugin", "details", "job-board@ryancharris-skills"], { env });
   const m = det.stdout.match(/Skills \((\d+)\)\s+(.*)/);
-  check(det.status === 0 && m && Number(m[1]) >= 1 && /job-board/.test(m[2]), `claude plugin details: Skills (${m?.[1]}) ${m?.[2]}`, `claude plugin details does not list the job-board skill:\n${(det.stdout + det.stderr).trim().slice(0, 600)}`);
+  check(
+    det.status === 0 && m && Number(m[1]) === 1 && m[2].trim() === "job-board",
+    `claude plugin details: Skills (${m?.[1]}) ${m?.[2]}`,
+    `claude plugin details did not list exactly one job-board skill:\n${(det.stdout + det.stderr).trim().slice(0, 600)}`,
+  );
 
   skillFacts(join(p.installPath, "skills", "job-board"));
 }

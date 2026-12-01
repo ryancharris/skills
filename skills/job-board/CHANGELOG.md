@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Load the Claude Code plugin directly from `skills/job-board/`. The existing
+  `job-board@ryancharris-skills` marketplace install continues to use the same name.
+
 - For specific broad requests, agents can use web search to discover a bounded,
   sourced sample of companies before checking their ATS boards. The CLI still
   takes explicit names; discovery depends on the agent's web search tool and is

@@ -3,8 +3,10 @@
  * YAML parser rejects, and then the skill is silently skipped there (pi uses the `yaml` package). So this
  * parses the frontmatter with a real YAML library. `yaml` is a dev dependency only.
  */
-import { readFileSync } from "node:fs";
-import { basename, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
@@ -44,6 +46,38 @@ describe("SKILL.md frontmatter", () => {
   });
 });
 
+it("only enforces the CLI path convention for the job-board skill", () => {
+  const root = mkdtempSync(join(tmpdir(), "skill-metadata-"));
+  const validator = resolve(skillDir, "scripts", "validate-skill.mjs");
+
+  try {
+    for (const name of ["job-board", "example-skill"]) {
+      const candidate = join(root, name);
+      mkdirSync(candidate);
+      writeFileSync(
+        join(candidate, "SKILL.md"),
+        `---
+name: ${name}
+description: Example skill.
+---
+
+Quote the command node dist/main.js.
+`,
+      );
+      const result = spawnSync(process.execPath, [validator, candidate], { encoding: "utf8" });
+
+      if (name === "job-board") {
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain("write the CLI path as <skill-dir>/dist/main.js");
+      } else {
+        expect(result.status).toBe(0);
+      }
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 describe("the version is the same everywhere it is written", () => {
   // Read inside each test, so invalid frontmatter fails the frontmatter test above, not this file's load.
   const skillVersion = () => (parse(frontmatter(skillText)) as Record<string, any>).metadata.version as string;
@@ -52,9 +86,14 @@ describe("the version is the same everywhere it is written", () => {
     const version = skillVersion();
     expect(json(resolve(skillDir, "package.json")).version).toBe(version);
     expect(json(resolve(repoRoot, "package.json")).version).toBe(version);
-    expect(json(resolve(repoRoot, ".claude-plugin", "plugin.json")).version).toBe(version);
     const market = json(resolve(repoRoot, ".claude-plugin", "marketplace.json"));
-    expect(market.plugins[0].version).toBe(version);
+    const entry = market.plugins.find((plugin: { name: string }) => plugin.name === "job-board");
+    // Keep dev dependencies below the marketplace install root and load only job-board.
+    expect(entry.source).toBe("./");
+    expect(entry.skills).toEqual(["./skills/job-board"]);
+    const manifest = json(resolve(skillDir, ".claude-plugin", "plugin.json"));
+    expect(manifest.version).toBe(version);
+    expect(entry.version).toBe(version);
     expect(json(resolve(skillDir, "package-lock.json")).version).toBe(version);
   });
 

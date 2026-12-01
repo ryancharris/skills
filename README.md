@@ -25,6 +25,11 @@ claude plugin install <skill>@ryancharris-skills
 ```
 
 Installs for your user. Works without a GitHub account or SSH key.
+To load a plugin directly from a clone, run this from the repository root.
+
+```bash
+claude --plugin-dir="$PWD/skills/<skill>"
+```
 
 </details>
 
@@ -75,6 +80,7 @@ This is maintained by one person on a best-effort basis, with no response-time p
 ├── skills/
 │   ├── job-board/         # one skill per directory; self-contained
 │   │   ├── SKILL.md           # required: frontmatter + instructions
+│   │   ├── .claude-plugin/plugin.json
 │   │   ├── dist/              # compiled JS -- what actually runs
 │   │   ├── src/               # TypeScript source
 │   │   ├── tests-ts/          # unit, end-to-end, live (opt-in), golden-vector
@@ -88,7 +94,7 @@ This is maintained by one person on a best-effort basis, with no response-time p
 │       └── README.md
 ├── evals/                 # job-board test harness (see below)
 ├── .github/               # CI workflow, repo automation
-├── .claude-plugin/        # Claude Code plugin + marketplace manifests
+├── .claude-plugin/        # Claude Code marketplace manifest
 ├── package.json           # pi package manifest; declares the skills (no dependencies)
 ├── README.md              # this file
 ├── LICENSE                # MIT, covers the whole repo
