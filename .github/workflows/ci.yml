@@ -111,6 +111,9 @@ jobs:
       - name: Validate frontmatter
         working-directory: skills/job-board
         run: node scripts/validate-skill.mjs
+      - name: Validate where-were-we frontmatter
+        working-directory: .
+        run: node skills/job-board/scripts/validate-skill.mjs skills/where-were-we
 
   eval-grader:
     name: eval grader (offline)

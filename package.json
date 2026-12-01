@@ -2,14 +2,15 @@
   "name": "ryancharris-skills",
   "version": "2.1.2",
   "private": true,
-  "description": "Skills by Ryan Harris. The job-board skill is in skills/job-board/.",
+  "description": "Agent Skills by Ryan Harris.",
   "license": "MIT",
   "keywords": [
     "pi-package"
   ],
   "pi": {
     "skills": [
-      "./skills/job-board"
+      "./skills/job-board",
+      "./skills/where-were-we"
     ],
     "extensions": [
       "./skills/job-board/pi/hiring-rule.ts"

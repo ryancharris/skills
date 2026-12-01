@@ -5,8 +5,8 @@ this file). Keep it to rules an agent could otherwise break.
 
 ## What this repo is
 
-A collection of Agent Skills. Today it holds one skill, `skills/job-board/`, which finds
-open roles at named companies by reading their ATS boards. Ideas already rejected
+A collection of Agent Skills. `skills/job-board/` finds open roles on company ATS boards.
+`skills/where-were-we/` recaps an existing session. Ideas already rejected
 are listed under "Already decided" in `SCOPE.md`. Read those before proposing a change.
 
 ## Constraints (do not break)
@@ -45,7 +45,7 @@ are listed under "Already decided" in `SCOPE.md`. Read those before proposing a 
   so the merge commit does not carry a personal email.
 - Do not commit scratch files, session notes, logs, generated outputs, or API keys.
 - User-visible changes get an entry under "Unreleased" in
-  `skills/job-board/CHANGELOG.md`.
+  the affected skill's `CHANGELOG.md`.
 - Before calling a fix done, run the documented command exactly as written. A
   passing unit test is not the same thing.
 

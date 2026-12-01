@@ -1,0 +1,14 @@
+{
+  "name": "where-were-we",
+  "version": "0.1.0",
+  "description": "Recap an existing session's starting point, decisions, plan, and remaining work.",
+  "author": {
+    "name": "Ryan Harris"
+  },
+  "homepage": "https://github.com/ryancharris/skills/tree/main/skills/where-were-we",
+  "repository": "https://github.com/ryancharris/skills",
+  "license": "MIT",
+  "skills": [
+    "."
+  ]
+}

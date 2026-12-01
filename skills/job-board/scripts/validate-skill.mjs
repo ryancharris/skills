@@ -20,7 +20,9 @@ import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const skillPath = resolve(here, "..", "SKILL.md");
+const skillPath = process.argv[2]
+  ? resolve(process.argv[2], "SKILL.md")
+  : resolve(here, "..", "SKILL.md");
 
 const errors = [];
 const warnings = [];
@@ -89,7 +91,7 @@ if (!match) {
     }
     if (name.includes("--")) errors.push("name must not contain consecutive hyphens.");
 
-    const dir = basename(resolve(here, ".."));
+    const dir = basename(dirname(skillPath));
     if (name !== dir) {
       warnings.push(`name '${name}' does not match directory '${dir}' (harness portability).`);
     }

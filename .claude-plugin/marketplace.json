@@ -4,14 +4,23 @@
     "name": "Ryan Harris"
   },
   "metadata": {
-    "description": "Skills by Ryan Harris for finding open roles on company ATS job boards."
+    "description": "Agent Skills by Ryan Harris."
   },
   "plugins": [
     {
       "name": "job-board",
       "source": "./",
       "description": "Find open roles at named companies from their ATS job boards, or check whether a company is still hiring after a layoff.",
-      "version": "2.1.2"
+      "version": "2.1.2",
+      "skills": [
+        "./skills/job-board"
+      ]
+    },
+    {
+      "name": "where-were-we",
+      "source": "./skills/where-were-we",
+      "description": "Recap an existing session's starting point, decisions, plan, and remaining work.",
+      "version": "0.1.0"
     }
   ]
 }

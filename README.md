@@ -3,13 +3,14 @@
 [![CI](https://github.com/ryancharris/skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryancharris/skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A collection of [Agent Skills](https://agentskills.io): self-contained folders of instructions and code that a coding agent loads when a request matches. Maintained by Ryan Harris. Each skill here is tested offline, runs without an `npm install`, and can be copied on its own.
+A collection of [Agent Skills](https://agentskills.io): self-contained folders of instructions and code that a coding agent loads when a request matches. Maintained by Ryan Harris. Each skill can be copied on its own and used without `npm install`.
 
 ## Skills
 
 | Skill | What it does | Needs | Docs |
 |---|---|---|---|
 | `job-board` | Lists open roles on public ATS boards and checks whether a company is still hiring. An agent with web search can also discover candidate companies for a specific broad search. | Node.js 20+ | [skills/job-board/README.md](skills/job-board/README.md) |
+| `where-were-we` | Recaps a session's starting point, decisions, plan, and remaining work. | Session context | [skills/where-were-we/README.md](skills/where-were-we/README.md) |
 
 ## Install a skill
 
@@ -55,8 +56,7 @@ package for that.
 
 </details>
 
-Nothing needs to be built or installed with npm to use a skill: each one commits its compiled
-code and has no runtime dependencies.
+Use the skills directly after installation. Any compiled code they need ships with the skill.
 
 ## Support
 
@@ -103,9 +103,8 @@ This is maintained by one person on a best-effort basis, with no response-time p
 run by hand, costs money and calls live boards, and is not needed to use the skill. See
 [evals/README.md](evals/README.md).
 
-The Claude Code plugin and the pi
-package each list skill paths in their manifests (`.claude-plugin/plugin.json` and
-`package.json`), so a new skill must be added to both.
+Register new skills in the Claude Code marketplace at
+`.claude-plugin/marketplace.json` and the pi package at `package.json`.
 
 ### Conventions for new skills
 
@@ -142,6 +141,7 @@ Skills are independent, so each may choose its own runtime:
 | Skill | Runtime | Test |
 |---|---|---|
 | `job-board` | Node.js 20+ (TypeScript source, compiled) | `npm test` |
+| `where-were-we` | Agent Skills-compatible harness | Frontmatter validation |
 
 There is no shared language requirement — only the rules above. Dev
 dependencies are installed per skill inside its own directory, so one skill's
